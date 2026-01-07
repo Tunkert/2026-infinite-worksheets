@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synthetic Division 1</title>
+    <style>
+        .container {
+            margin: 0 0.5in;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            min-height: 450px;
+        }
+        .pb {
+            page-break-after: always;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row" style="min-height: 30px;">
+            <div>
+                Name: ______________________________
+            </div>
+            <div>
+                Date: ______________________________
+            </div>
+        </div>
+        <div class="row">
+            <div class="problem">
+                <h2>Problem 01</h2>
+                <p></p>
+            </div>
+            <div class="problem">
+                <h2>Problem 02</h2>
+                <p></p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="problem">
+                <h2>Problem 03</h2>
+                <p></p>
+            </div>
+            <div class="problem">
+                <h2>Problem 04</h2>
+                <p></p>
+            </div>
+        </div>
+        <div class="pb"></div>
+        <div class="row">
+            <div class="problem">
+                <h2>Problem 05</h2>
+                <p></p>
+            </div>
+            <div class="problem">
+                <h2>Problem 06</h2>
+                <p></p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="problem">
+                <h2>Problem 07</h2>
+                <p></p>
+            </div>
+            <div class="problem">
+                <h2>Problem 08</h2>
+                <p></p>
+            </div>
+        </div>
+    </div>
+    <script>
+        let createProblem = () => {
+            const a = Math.floor(Math.random() * 10) + 1;
+            const b = Math.floor(Math.random() * 10) + 1;
+            const c = Math.floor(Math.random() * 10) + 1;
+            let secondCoefficient = -a + -b + -c;
+            let thirdCoefficient = a * b + a * c + b * c;
+            let theConstant = -1 * a * b * c;
+            return `Use synthetic division to solve:<br><var>x</var><sup>3</sup> + ${secondCoefficient}<var>x</var><sup>2</sup> + ${thirdCoefficient}<var>x</var> + ${theConstant} &div; (x - ${a})`;
+        }
+        for (let i = 0; i < 8; i++) {
+            let problem = document.querySelectorAll('.problem p')[i];
+            problem.innerHTML = createProblem();
+            
+        }
+    </script>
+</body>
+</html>
